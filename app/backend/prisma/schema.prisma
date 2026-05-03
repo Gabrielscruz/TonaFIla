@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  name         String
+  email        String        @unique
+  passwordHash String?
+  phone        String?
+  photoUrl     String?
+  status       String        @default("active")
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  businesses   Business[]
+  appointments Appointment[] @relation("CustomerAppointments")
+}
+
+model Business {
+  id            Int           @id @default(autoincrement())
+  ownerUserId   Int
+  name          String
+  slug          String        @unique
+  description   String?
+  phone         String?
+  whatsapp      String?
+  coverPhotoUrl String?
+  logoUrl       String?
+  status        String        @default("active")
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  owner         User          @relation(fields: [ownerUserId], references: [id])
+  services      BusinessService[]
+  appointments  Appointment[]
+}
+
+model BusinessService {
+  id              Int           @id @default(autoincrement())
+  businessId      Int
+  title           String
+  description     String?
+  durationMinutes Int
+  price           Decimal
+  isActive        Boolean       @default(true)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  business        Business      @relation(fields: [businessId], references: [id])
+  appointmentItems AppointmentItem[]
+}
+
+model Appointment {
+  id                   Int               @id @default(autoincrement())
+  businessId           Int
+  customerUserId       Int
+  appointmentDate      DateTime
+  startDateTime        DateTime
+  endDateTime          DateTime
+  totalDurationMinutes Int
+  totalPrice           Decimal
+  status               String            @default("pending")
+  notes                String?
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+  business             Business          @relation(fields: [businessId], references: [id])
+  customer             User              @relation("CustomerAppointments", fields: [customerUserId], references: [id])
+  items                AppointmentItem[]
+}
+
+model AppointmentItem {
+  id                  Int             @id @default(autoincrement())
+  appointmentId       Int
+  businessServiceId   Int
+  serviceNameSnapshot String
+  durationMinutes     Int
+  unitPrice           Decimal
+  sortOrder           Int             @default(0)
+  appointment         Appointment     @relation(fields: [appointmentId], references: [id])
+  businessService     BusinessService @relation(fields: [businessServiceId], references: [id])
+}

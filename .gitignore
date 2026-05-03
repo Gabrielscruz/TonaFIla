@@ -1,0 +1,14 @@
+node_modules
+.expo
+.turbo
+dist
+build
+coverage
+.env
+.env.*
+!.env.example
+app/backend/generated
+app/backend/prisma/dev.db
+app/backend/prisma/dev.db-journal
+docs/google-android.json
+docs/google-web.jsondocs/google-web.json

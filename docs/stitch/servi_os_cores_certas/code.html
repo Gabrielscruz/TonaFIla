@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed": "#d5e3fc",
+                    "primary-fixed-dim": "#bcc7de",
+                    "on-tertiary-fixed": "#002114",
+                    "surface-bright": "#f7f9fb",
+                    "on-error": "#ffffff",
+                    "primary-container": "#111c2d",
+                    "inverse-primary": "#bcc7de",
+                    "on-secondary-container": "#57657a",
+                    "background": "#f7f9fb",
+                    "outline": "#76777d",
+                    "primary": "#000000",
+                    "surface-container-low": "#f2f4f6",
+                    "on-primary-container": "#79849a",
+                    "tertiary": "#000000",
+                    "tertiary-fixed": "#85f8c4",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#d8dadc",
+                    "primary-fixed": "#d8e3fb",
+                    "surface-variant": "#e0e3e5",
+                    "on-surface": "#191c1e",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-tint": "#545f73",
+                    "secondary-container": "#d5e3fc",
+                    "tertiary-fixed-dim": "#68dba9",
+                    "on-primary-fixed": "#111c2d",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-background": "#191c1e",
+                    "tertiary-container": "#002114",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-tertiary-fixed-variant": "#005137",
+                    "secondary": "#515f74",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#069669",
+                    "on-surface-variant": "#45464d",
+                    "on-secondary-fixed": "#0d1c2e",
+                    "surface": "#f7f9fb",
+                    "surface-container-highest": "#e0e3e5",
+                    "inverse-surface": "#2d3133",
+                    "surface-container": "#eceef0",
+                    "outline-variant": "#c6c6cd",
+                    "secondary-fixed-dim": "#b9c7df",
+                    "on-secondary-fixed-variant": "#3a485b",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#3c475a",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopAppBar -->
+<header class="bg-white dark:bg-stone-950 sticky top-0 z-50 shadow-[0px_8px_30px_rgba(0,0,0,0.04)]">
+<div class="flex items-center justify-between px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-stone-100 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Cute friendly queue mascot character, yellow and brown tones, digital illustration style, smiling welcoming expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGckZZKNT6SnNPO_nkz_Jf3RiaRGqDnnw1TJRYVJ88JrQUmVzA35NgaHDj3aTkNpcW9vV_w7tlpdmQ26bbyz7hSX7Jwo1yQl52zgfEPppAZBP40jTbv7sIv97JYeJXWj1o3xzEk1Es8QUwTFKwwYbJ8hT60mBJy_EKYpYwYh3iiKXNW7o6e8L73gdmCslbTgerW3xzHdpDVX_lKzq0AJRTfj2wSuO2DqePDWEyKI2MT-Pl3uxFND0Nnpbu2nYq0-zqU96ceyXiCd8"/>
+</div>
+<h1 class="font-['Manrope'] font-extrabold tracking-tight text-2xl text-stone-900 dark:text-stone-100">Tô na Fila</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined text-stone-900 dark:text-stone-100 p-2 hover:bg-yellow-50 dark:hover:bg-stone-800 transition-colors active:scale-95 duration-200">search</button>
+<button class="material-symbols-outlined text-stone-900 dark:text-stone-100 p-2 hover:bg-yellow-50 dark:hover:bg-stone-800 transition-colors active:scale-95 duration-200">account_circle</button>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 pb-32 pt-8">
+<!-- Hero Search Section -->
+<section class="mb-12">
+<div class="mb-8">
+<h2 class="font-headline text-stone-900 text-4xl font-extrabold tracking-tight mb-2">Descubra serviços perto de você.</h2>
+<p class="text-on-primary-container text-lg max-w-xl">Evite esperas desnecessárias. Encontre, reserve e acompanhe sua posição na fila em tempo real.</p>
+</div>
+<!-- Categories Horizontal Scroll -->
+<div class="flex gap-4 overflow-x-auto no-scrollbar pb-4 -mx-6 px-6">
+<button class="flex-shrink-0 flex items-center gap-2 bg-yellow-400 text-stone-900 px-6 py-3 rounded-full font-semibold shadow-md active:scale-95 transition-all">
+<span class="material-symbols-outlined">explore</span>
+<span>Tudo</span>
+</button>
+<button class="flex-shrink-0 flex items-center gap-2 bg-surface-container-lowest text-on-surface-variant px-6 py-3 rounded-full font-medium hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">content_cut</span>
+<span>Barbearia</span>
+</button>
+<button class="flex-shrink-0 flex items-center gap-2 bg-surface-container-lowest text-on-surface-variant px-6 py-3 rounded-full font-medium hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">spa</span>
+<span>Beleza</span>
+</button>
+<button class="flex-shrink-0 flex items-center gap-2 bg-surface-container-lowest text-on-surface-variant px-6 py-3 rounded-full font-medium hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">pets</span>
+<span>Pet Care</span>
+</button>
+<button class="flex-shrink-0 flex items-center gap-2 bg-surface-container-lowest text-on-surface-variant px-6 py-3 rounded-full font-medium hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">restaurant</span>
+<span>Restaurantes</span>
+</button>
+<button class="flex-shrink-0 flex items-center gap-2 bg-surface-container-lowest text-on-surface-variant px-6 py-3 rounded-full font-medium hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">medical_services</span>
+<span>Saúde</span>
+</button>
+</div>
+</section>
+<!-- Featured Section (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-12">
+<!-- Main Highlight Card -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-[2rem] bg-primary-container h-[400px]">
+<img class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="High-end modern barbershop interior with leather chairs and warm lighting, professional atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3vxgCtELQerI35yGZs72Ck0zb7hAKuz0yJ7KhETTNYAefHLXGDd9xbDEZBx5icHv6hx2og9-jMDs_Yj4Z4HHcNi9mMBlz-L8muyp8_S0FBqpiQh89tDFs7y7fB4qjsvGNm-YE2w0vOrkZklXtKhoJ3vxDt5M-H5ln8UFYPOJ8sVq5Sl4eKoD6qBtgdF3bz-Zsl3T3c7q4C_F2-AGmskTORo3nmBH-72iIZcjyt1tPBMxAg80cPAq6ZFhkicMnFxptUsplV59Z7jw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container via-transparent to-transparent"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<span class="inline-block bg-yellow-400 text-stone-900 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4">Destaque do Mês</span>
+<h3 class="text-white text-4xl font-headline font-bold mb-2">Vintage Barbershop</h3>
+<p class="text-stone-300 mb-6 max-w-md">Especialistas em cortes clássicos e barbas esculpidas com toalha quente. Atendimento premium.</p>
+<div class="flex items-center gap-4">
+<button class="bg-yellow-400 text-stone-900 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-yellow-300 active:scale-95 transition-all">Entrar na Fila</button>
+<div class="flex items-center gap-2 text-white">
+<span class="material-symbols-outlined text-yellow-400" style="font-variation-settings: 'FILL' 1;">timer</span>
+<span class="font-medium">15 min de espera</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Side Cards -->
+<div class="md:col-span-4 flex flex-col gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-[2rem] flex flex-col justify-between h-1/2 shadow-sm hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-stone-50 rounded-2xl">
+<span class="material-symbols-outlined text-stone-900 text-3xl">celebration</span>
+</div>
+<span class="text-on-tertiary-container font-bold text-sm bg-tertiary-fixed px-3 py-1 rounded-full">Aberto</span>
+</div>
+<div>
+<h4 class="text-stone-900 font-headline font-bold text-xl mb-1">Promoções Ativas</h4>
+<p class="text-on-primary-container text-sm">Descubra descontos exclusivos em pet shops parceiros.</p>
+</div>
+</div>
+<div class="bg-yellow-400 p-6 rounded-[2rem] flex flex-col justify-between h-1/2 shadow-sm group">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-white/20 rounded-2xl backdrop-blur-sm">
+<span class="material-symbols-outlined text-stone-900 text-3xl">history</span>
+</div>
+</div>
+<div>
+<h4 class="text-stone-900 font-headline font-bold text-xl mb-1">Última Visita</h4>
+<p class="text-stone-800 text-sm font-medium">Spazzio Beleza • Ontem às 14:00</p>
+<button class="mt-4 text-stone-900 text-sm font-bold underline underline-offset-4">Ver detalhes</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Grid -->
+<section>
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="font-headline text-stone-900 text-2xl font-bold">Serviços Próximos</h2>
+<p class="text-on-primary-container">Baseado na sua localização atual</p>
+</div>
+<button class="text-stone-900 font-bold flex items-center gap-1 hover:gap-2 transition-all">Ver todos <span class="material-symbols-outlined">arrow_forward</span></button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Service Card 1 -->
+<div class="bg-surface-container-lowest rounded-[2rem] overflow-hidden group hover:translate-y-[-4px] transition-all duration-300 shadow-[0px_4px_20px_rgba(0,0,0,0.02)]">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Elegant beauty salon interior with minimalist white decor and soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0B7uxUVOn_g8P-dthNvrd0wsWd3DFwnW3eZMD47PXLPijS18wF7HL8eK0PShpQzlZO8LGlvWyTb6GnoBfziqZoJbKdsYnua94Tz2DsPJbq6i9WbbQZ6hPJhVSKyfX1397I1cqKzbarSfIiZG1BH38Nz5F01RsRyGN5ykvUDabtgaPaV3TdCPTlE_w3KPzHaNRk8VTjGviWzi8DjJBcvfaMqCfq9iRGby5ocDKIx8d9QuGl_GP6sMtuu-qi_5waBgjpDrM2H51iMI"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-stone-900 font-bold text-xs">4.9</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-stone-900 font-headline font-bold text-lg">Spazzio Beleza Premium</h3>
+<span class="text-stone-400 text-xs font-medium">1.2 km</span>
+</div>
+<p class="text-on-primary-container text-sm mb-6">Tratamentos faciais, manicure e estética avançada.</p>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-wider text-stone-400 font-bold">Espera atual</span>
+<span class="text-stone-900 font-bold">Sem fila</span>
+</div>
+<button class="bg-stone-900 text-white px-6 py-2 rounded-full text-sm font-bold hover:bg-stone-800 transition-colors">Reservar</button>
+</div>
+</div>
+</div>
+<!-- Service Card 2 -->
+<div class="bg-surface-container-lowest rounded-[2rem] overflow-hidden group hover:translate-y-[-4px] transition-all duration-300 shadow-[0px_4px_20px_rgba(0,0,0,0.02)]">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Friendly pet grooming professional brushing a golden retriever in a bright modern studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAAQASrUPKS4fS-kHdkL99-8F2bgHer6P0fDEJUuBAeVaGRTkW-VXvlasSZPTV0ySn8Gb5CMprJLc6N9j9-ETB0SrRPU0Gh0_6tKvYQJEQmXaOHp-k7DYOXB5ExhFO4MhkcfDWiVlWvePvQgemA1HgdNZe01Jq1RORzlxCvsyECBnC2CaTsHEJT35LENXHsDiL-n24D4FEcEJU1B1tid0tgX56zdHWRhWZITpT7dvRy1T-InexmJkEOcWquH5GvIE62R6KS12nbD8"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-stone-900 font-bold text-xs">4.7</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-stone-900 font-headline font-bold text-lg">AuAu Pet Style</h3>
+<span class="text-stone-400 text-xs font-medium">0.8 km</span>
+</div>
+<p class="text-on-primary-container text-sm mb-6">Banho, tosa e spa relaxante para seu melhor amigo.</p>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-wider text-stone-400 font-bold">Espera atual</span>
+<span class="text-stone-900 font-bold">~40 min (3 pessoas)</span>
+</div>
+<button class="bg-yellow-400 text-stone-900 px-6 py-2 rounded-full text-sm font-bold hover:bg-yellow-300 transition-colors">Fila</button>
+</div>
+</div>
+</div>
+<!-- Service Card 3 -->
+<div class="bg-surface-container-lowest rounded-[2rem] overflow-hidden group hover:translate-y-[-4px] transition-all duration-300 shadow-[0px_4px_20px_rgba(0,0,0,0.02)]">
+<div class="h-48 relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Close up of barber tools, scissors and comb on a rustic wooden tray" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTw7JDIG-HKJIZ9T1g5N2b0RhLFFOo7QFIk4l18i7hu2zov9JzeTetlnUGUR3JqCioSG3EjfkqhylhNN21y7jiHaYsdMqRZscPR4hnJ-v1DFhJ61YGkrXG0T2dY37QdN57wtQy64JbIr3nbMzIZWW-6kStqDZi_TyYL78DQtjCnAZxg5q1ZFMVpvdRTC82fTKZBwAfiP2kd0W6_CwcOd2v8R3RRH0TvbMDeQL80fMni8lCXTwJytnly8qfc7dvLFESusX6PQLmA1g"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-500 text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-stone-900 font-bold text-xs">4.8</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-stone-900 font-headline font-bold text-lg">Corte Real Barbearia</h3>
+<span class="text-stone-400 text-xs font-medium">2.5 km</span>
+</div>
+<p class="text-on-primary-container text-sm mb-6">Ambiente rústico e cortes modernos com técnicas de visagismo.</p>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase tracking-wider text-stone-400 font-bold">Espera atual</span>
+<span class="text-stone-900 font-bold">~25 min (2 pessoas)</span>
+</div>
+<button class="bg-yellow-400 text-stone-900 px-6 py-2 rounded-full text-sm font-bold hover:bg-yellow-300 transition-colors">Fila</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-white/80 dark:bg-stone-950/80 backdrop-blur-xl shadow-[0_-10px_40px_rgba(43,27,23,0.08)] rounded-t-[2rem]">
+<div class="flex justify-around items-center px-4 pt-3 pb-8">
+<a class="flex flex-col items-center justify-center bg-yellow-400 dark:bg-yellow-500 text-stone-900 rounded-2xl px-5 py-2 scale-110 shadow-lg transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-wider mt-1">Início</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-2 opacity-70 hover:opacity-100 transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">format_list_numbered</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-wider mt-1">Filas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-2 opacity-70 hover:opacity-100 transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-wider mt-1">Reservas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 px-4 py-2 opacity-70 hover:opacity-100 transition-all active:scale-90 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[11px] font-semibold uppercase tracking-wider mt-1">Perfil</span>
+</a>
+</div>
+</nav>
+<!-- Contextual FAB - Only on main browsing screen -->
+<button class="fixed bottom-28 right-6 w-14 h-14 bg-stone-900 text-white rounded-full flex items-center justify-center shadow-xl hover:scale-110 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-2xl">location_on</span>
+</button>
+</body></html>
