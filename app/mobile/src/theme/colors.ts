@@ -20,3 +20,4 @@ export const colors = {
   outlineSoft: '#A0A5AD',
   link: '#069669',
 } as const;
+export default colors;

@@ -32,25 +32,46 @@ model Business {
   coverPhotoUrl String?
   logoUrl       String?
   status        String        @default("active")
+  latitude      Float?
+  longitude     Float?
+  isCertified   Boolean       @default(false)
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
   owner         User          @relation(fields: [ownerUserId], references: [id])
   services      BusinessService[]
+  availability  BusinessAvailability[]
   appointments  Appointment[]
 }
 
 model BusinessService {
-  id              Int           @id @default(autoincrement())
+  id              Int               @id @default(autoincrement())
   businessId      Int
   title           String
   description     String?
+  imageUrl        String?
   durationMinutes Int
   price           Decimal
-  isActive        Boolean       @default(true)
-  createdAt       DateTime      @default(now())
-  updatedAt       DateTime      @updatedAt
-  business        Business      @relation(fields: [businessId], references: [id])
+  hasMaterials    Boolean           @default(false)
+  hasCertificate  Boolean           @default(false)
+  isActive        Boolean           @default(true)
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  business        Business          @relation(fields: [businessId], references: [id])
   appointmentItems AppointmentItem[]
+}
+
+model BusinessAvailability {
+  id          Int      @id @default(autoincrement())
+  businessId  Int
+  dayOfWeek   Int      // 0-6 (Sunday-Saturday)
+  openTime    String?  // HH:mm
+  closeTime   String?  // HH:mm
+  breakStart  String?  // HH:mm
+  breakEnd    String?  // HH:mm
+  isOpen      Boolean  @default(true)
+  business    Business @relation(fields: [businessId], references: [id])
+
+  @@unique([businessId, dayOfWeek])
 }
 
 model Appointment {

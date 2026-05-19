@@ -48,6 +48,18 @@ export default function TabsLayout() {
           }}
         />
       ))}
+      <Tabs.Screen
+        name="create-service"
+        options={{
+          href: null,
+        }}
+      />
+      <Tabs.Screen
+        name="availability"
+        options={{
+          href: null,
+        }}
+      />
     </Tabs>
   );
 }
