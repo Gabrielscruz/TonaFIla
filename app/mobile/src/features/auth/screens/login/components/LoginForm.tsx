@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, Platform, StyleSheet, Text, View } from 'react-native';
+import { Alert, Platform, StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 
 import { AppButton } from '@/components/ui/AppButton';
@@ -192,9 +192,11 @@ export function LoginForm() {
         />
       </View>
 
-      <Text allowFontScaling={false} style={styles.forgotPassword}>
-        Esqueceu a senha?
-      </Text>
+      <TouchableOpacity onPress={() => router.push('/forgot-password')}>
+        <Text allowFontScaling={false} style={styles.forgotPassword}>
+          Esqueceu a senha?
+        </Text>
+      </TouchableOpacity>
 
       <View style={styles.actions}>
         <AppButton iconName="arrow-forward" label="Entrar" onPress={handleEmailLogin} loading={isEmailLoading} />

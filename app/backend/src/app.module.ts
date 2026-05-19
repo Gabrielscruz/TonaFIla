@@ -7,6 +7,7 @@ import { AuthModule } from './modules/auth/auth.module';
 import { HealthModule } from './modules/health/health.module';
 import { ServicesModule } from './modules/services/services.module';
 import { AvailabilityModule } from './modules/availability/availability.module';
+import { UsersModule } from './modules/users/users.module';
 import { PrismaModule } from './common/database/prisma.module';
 
 @Module({
@@ -20,10 +21,7 @@ import { PrismaModule } from './common/database/prisma.module';
     AuthModule,
     ServicesModule,
     AvailabilityModule,
-    ServeStaticModule.forRoot({
-      rootPath: join(__dirname, '..', 'uploads'),
-      serveRoot: '/uploads',
-    }),
+    UsersModule,
   ],
 })
 export class AppModule {}

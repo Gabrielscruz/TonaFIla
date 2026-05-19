@@ -103,3 +103,13 @@ model AppointmentItem {
   appointment         Appointment     @relation(fields: [appointmentId], references: [id])
   businessService     BusinessService @relation(fields: [businessServiceId], references: [id])
 }
+
+model PasswordResetToken {
+  id        Int      @id @default(autoincrement())
+  email     String
+  code      String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([email])
+}
