@@ -31,6 +31,8 @@ model Business {
   whatsapp      String?
   coverPhotoUrl String?
   logoUrl       String?
+  videoUrl      String?
+  category      String?       // "hora_marcada", "diaria", "produto"
   status        String        @default("active")
   latitude      Float?
   longitude     Float?
@@ -41,6 +43,17 @@ model Business {
   services      BusinessService[]
   availability  BusinessAvailability[]
   appointments  Appointment[]
+  media         BusinessMedia[]
+}
+
+model BusinessMedia {
+  id         Int      @id @default(autoincrement())
+  businessId Int
+  url        String
+  type       String   @default("photo") // "photo" or "video"
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
 }
 
 model BusinessService {

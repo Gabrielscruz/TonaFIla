@@ -10,6 +10,8 @@ import { AvailabilityModule } from './modules/availability/availability.module';
 import { UsersModule } from './modules/users/users.module';
 import { PrismaModule } from './common/database/prisma.module';
 
+import { BusinessModule } from './modules/business/business.module';
+
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -19,6 +21,7 @@ import { PrismaModule } from './common/database/prisma.module';
     PrismaModule,
     HealthModule,
     AuthModule,
+    BusinessModule,
     ServicesModule,
     AvailabilityModule,
     UsersModule,

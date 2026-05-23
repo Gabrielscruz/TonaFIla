@@ -184,9 +184,7 @@ export default function ProfileScreen() {
   }
 
   const menuItems = [
-    { title: 'Criar Novo Serviço', icon: 'add-business', route: '/create-service', color: '#059669' },
-    { title: 'Minha Disponibilidade', icon: 'calendar-today', route: '/availability', color: '#10B981' },
-    { title: 'Localização do Negócio', icon: 'map', route: '/location-picker', color: '#3B82F6' },
+    { title: 'Minha Empresa', icon: 'storefront', route: '/business', color: '#059669' },
   ];
 
   if (isLoading) {
